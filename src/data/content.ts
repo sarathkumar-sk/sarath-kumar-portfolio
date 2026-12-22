@@ -18,11 +18,17 @@ export const profile = {
   phoneHref: 'tel:+447810821988',
   github: 'https://github.com/sarathkumar-sk',
   linkedin: 'https://linkedin.com/in/sarath-kumar-sk',
-  cv: '/sarath_resume_uk.pdf',
+  cv: '/sarath_kumar_robotics_engineer_uk.pdf',
   siteUrl: 'https://sarathkumar-sk.vercel.app',
 };
 
-export type MediaItem = { type: 'image' | 'video'; src: string };
+/*
+  To play a video from YouTube, add its link next to the file:
+    { type: 'video', src: '/project9/Team-6_promo.mp4', youtube: 'https://youtu.be/VIDEO_ID' }
+  Any YouTube link format works. Without one, the local file in src plays.
+  Set the video to Public or Unlisted on YouTube; Private videos cannot embed.
+*/
+export type MediaItem = { type: 'image'; src: string } | { type: 'video'; src: string; youtube?: string };
 
 export type Project = {
   title: string;
@@ -79,7 +85,7 @@ export const projects: Project[] = [
     contribution:
       'Built the edge inference pipeline and wired the detection output to the physical spray actuator.',
     description:
-      'A complete edge AI pipeline: OpenCV preprocessing, YOLO object detection and TensorFlow classification running on an NVIDIA Jetson Xavier, reaching 89% defect identification accuracy and improving throughput by 40%. The inference output drives a physical robotic spray actuator, closing the loop from sensor to actuation on an industrial line.',
+      'A complete edge AI pipeline: OpenCV preprocessing, YOLO object detection and TensorFlow classification running on an NVIDIA Jetson Xavier, reaching 85% defect identification accuracy and improving throughput by 40%. The inference output drives a physical robotic spray actuator, closing the loop from sensor to actuation on an industrial line.',
     technologies: ['Jetson Xavier', 'YOLO', 'TensorFlow', 'OpenCV', 'Arduino', 'Edge AI'],
     category: 'AI and Robotics',
     githubLink: 'https://github.com/sarathkumar-sk/Fault_Detection_System',
@@ -228,13 +234,13 @@ export const experiences = [
     location: 'Chennai, India',
     logo: bimetalLogo,
     companyUrl: 'https://www.bimite.co.in/',
-    headline: '89% accuracy detecting and localizing defects in real time.',
+    headline: '85% accuracy detecting and localizing defects in real time.',
     achievements: [
       'Utilized a Hikrobot (MV-CS050-10UC) industrial machine vision camera to capture high-framerate images of the metal sheets as they moved down the production line.',
       'Developed and trained a custom YOLO-based object detection model to identify and classify various types of defects (scratches, dents, etc.).',
       'Deployed this model onto an NVIDIA Jetson Xavier Industrial platform for real-time edge inference without a cloud server.',
       'When the AI model detected a fault, the Jetson signaled the Arduino, which controlled relays to activate a spray marker, marking the defected area of the metal sheet.',
-      'The final system achieved an 89% accuracy rate in detecting and localizing defects in real-time.',
+      'The final system achieved an 85% accuracy rate in detecting and localizing defects in real-time.',
     ],
   },
   {
@@ -274,7 +280,7 @@ export const education = [
   {
     degree: 'MSc Robotics',
     institution: 'The University of Manchester',
-    period: 'Sep 2025 - Present',
+    period: 'Sep 2025 - Sep 2026',
     location: 'Manchester, United Kingdom',
     focus: [
       'Robotic Systems',
@@ -286,7 +292,7 @@ export const education = [
       'Software for Robotics',
     ],
     image: uomBanner,
-    grade: '',
+    grade: 'Distinction',
   },
   {
     degree: 'BTech Computer Science Engineering with AI and Robotics',
@@ -412,6 +418,7 @@ export const certifications = [
 ];
 
 export const navItems = [
+  { name: 'About', href: '#about' },
   { name: 'Work', href: '#work' },
   { name: 'Experience', href: '#experience' },
   { name: 'Skills', href: '#skills' },

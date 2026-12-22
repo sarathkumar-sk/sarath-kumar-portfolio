@@ -1,6 +1,6 @@
 # Sarath Kumar S K — Robotics Engineer
 
-Portfolio of **Sarath Kumar S K**, a robotics engineer studying MSc Robotics at
+Portfolio of **Sarath Kumar S K**, a robotics engineer with an MSc in Robotics (Distinction) from
 the University of Manchester. Work spans autonomous navigation and SLAM,
 computer vision and deep learning for industrial inspection, cascade PID control
 and real-time embedded systems.

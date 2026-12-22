@@ -90,7 +90,7 @@ const Experience = () => {
       <div className="shell">
         <h2 className="display max-w-[16ch] text-4xl font-semibold md:text-5xl">
           <ShinyText
-            text="Three placements, each one shipped"
+            text="Industry experience in robotics and automation"
             speed={3.6}
             delay={4.5}
             spread={110}

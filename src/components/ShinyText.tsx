@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useAnimationFrame, useMotionValue, useTransform } from 'framer-motion';
+import { motion, useAnimationFrame, useInView, useMotionValue, useTransform } from 'framer-motion';
 import './ShinyText.css';
 
 /*
@@ -53,6 +53,9 @@ const ShinyText = ({
   delay = 0,
 }: ShinyTextProps) => {
   const [isPaused, setIsPaused] = useState(false);
+  const spanRef = useRef<HTMLSpanElement>(null);
+  // Each sweep repaints its text every frame, so only run the ones on screen.
+  const inView = useInView(spanRef);
   const progress = useMotionValue(0);
   const elapsedRef = useRef(0);
   const lastTimeRef = useRef<number | null>(null);
@@ -62,7 +65,7 @@ const ShinyText = ({
   const delayDuration = delay * 1000;
 
   useAnimationFrame((time) => {
-    if (disabled || isPaused) {
+    if (disabled || isPaused || !inView) {
       lastTimeRef.current = null;
       return;
     }
@@ -134,6 +137,7 @@ const ShinyText = ({
 
   return (
     <motion.span
+      ref={spanRef}
       className={`shiny-text ${className}`}
       style={{ ...gradientStyle, backgroundPosition }}
       onMouseEnter={handleMouseEnter}

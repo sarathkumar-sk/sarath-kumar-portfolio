@@ -39,7 +39,6 @@ const Entry = ({
   const mark = (index + 0.3) / total;
   const lit = useTransform(progress, [mark - 0.06, mark], [0, 1]);
   const litScale = useTransform(lit, [0, 1], [0.25, 1]);
-  const current = index === 0;
 
   const rise = reduce
     ? {}
@@ -66,7 +65,6 @@ const Entry = ({
 
       <div className="flex flex-wrap items-baseline gap-x-3">
         <p className="mono text-muted-foreground">{item.period}</p>
-        {current && <p className="mono text-primary">Current</p>}
       </div>
 
       {/*
@@ -148,7 +146,7 @@ const Education = () => {
       <div className="shell">
         <h2 className="display max-w-[18ch] text-4xl font-semibold md:text-5xl">
           <ShinyText
-            text="Studying robotics in Manchester, built on computer science"
+            text="A robotics MSc with Distinction, built on computer science"
             speed={3.6}
             delay={4.5}
             spread={110}

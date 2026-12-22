@@ -259,6 +259,13 @@
     );
   }
 
+  /* Organic portrait frame. */
+  .photo-blob {
+    overflow: hidden;
+    border-radius: 56% 44% 38% 62% / 58% 50% 50% 42%;
+    box-shadow: 0 25px 50px -8px hsl(0 0% 0% / 0.35);
+  }
+
   /* Hairline used to group content instead of boxing it in cards. */
   .rule {
     @apply h-px w-full bg-border;

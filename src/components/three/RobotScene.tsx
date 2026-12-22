@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
-import type { MotionValue } from 'framer-motion';
+import { useInView, type MotionValue } from 'framer-motion';
 import * as THREE from 'three';
 
 /*
@@ -496,11 +496,18 @@ const Sun = ({ sun, dark }: { sun: MotionValue<number>; dark: boolean }) => {
   );
 };
 
-const RobotScene = ({ sun, dark, animate }: { sun: MotionValue<number>; dark: boolean; animate: boolean }) => (
+const RobotScene = ({ sun, dark, animate }: { sun: MotionValue<number>; dark: boolean; animate: boolean }) => {
+  // Rendering costs ~80 draw calls a frame, so stop entirely once the hero is
+  // scrolled away. Otherwise it competes with scrolling and video playback.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const visible = useInView(boxRef, { initial: true });
+
+  return (
+  <div ref={boxRef} className="h-full w-full">
   <Canvas
     shadows
-    dpr={[1, 1.75]}
-    frameloop={animate ? 'always' : 'demand'}
+    dpr={[1, 1.5]}
+    frameloop={!visible ? 'never' : animate ? 'always' : 'demand'}
     gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     camera={{ position: [0, 0.25, 5.2], fov: 40 }}
   >
@@ -539,7 +546,7 @@ const RobotScene = ({ sun, dark, animate }: { sun: MotionValue<number>; dark: bo
         position={[0, -0.79, 0]}
         opacity={dark ? 0.6 : 0.4}
         scale={12}
-        resolution={1024}
+        resolution={512}
         blur={2.2}
         far={2.5}
         color={dark ? '#000000' : '#1b2430'}
@@ -547,6 +554,8 @@ const RobotScene = ({ sun, dark, animate }: { sun: MotionValue<number>; dark: bo
       <RobotPrototype color={dark ? '#6d7580' : '#78818d'} dark={dark} animate={animate} />
     </ResponsiveGroup>
   </Canvas>
-);
+  </div>
+  );
+};
 
 export default RobotScene;

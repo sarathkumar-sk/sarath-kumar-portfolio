@@ -74,7 +74,7 @@ const Navigation = () => {
             <Home size={16} strokeWidth={1.5} />
           </GlowButton>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-7 xl:flex">
             {navItems.map((item) => (
               <li key={item.href}>
                 <GlowButton
@@ -116,7 +116,7 @@ const Navigation = () => {
               variant="ghost"
               size="icon"
               glowRadius={16}
-              className="lg:hidden"
+              className="xl:hidden"
               onClick={() => setOpen((prev) => !prev)}
               aria-expanded={open}
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -134,7 +134,7 @@ const Navigation = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="border-b border-border bg-background/95 backdrop-blur-md lg:hidden"
+            className="border-b border-border bg-background/95 backdrop-blur-md xl:hidden"
           >
             <ul className="shell flex flex-col py-2">
               {navItems.map((item) => {

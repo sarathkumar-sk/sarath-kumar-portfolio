@@ -7,6 +7,7 @@ import { profile } from '@/data/content';
 import ShinyText from '@/components/ShinyText';
 import VariableProximity from '@/components/VariableProximity';
 import GlowButton from '@/components/GlowButton';
+import SceneBoundary from '@/components/three/SceneBoundary';
 
 const RobotScene = lazy(() => import('@/components/three/RobotScene'));
 
@@ -51,7 +52,7 @@ const Hero = () => {
             {...rise(0)}
             className="mono uppercase tracking-widest2 text-muted-foreground"
           >
-            Robotics Engineer, MSc Robotics at Manchester
+            Robotics Engineer, MSc Robotics from Manchester
           </motion.p>
 
           {/*
@@ -121,6 +122,7 @@ const Hero = () => {
               })}
           className="relative h-[46vh] min-h-[280px] w-full lg:h-[62vh]"
         >
+          <SceneBoundary>
           <Suspense
             fallback={
               <div
@@ -131,6 +133,7 @@ const Hero = () => {
           >
             {mounted && <RobotScene sun={sun} dark={dark} animate={!reduce} />}
           </Suspense>
+          </SceneBoundary>
           <p className="sr-only">
             A three-dimensional robot rendered in real time. It turns to follow the pointer and is lit by a sun that moves as the page scrolls.
           </p>
@@ -139,8 +142,8 @@ const Hero = () => {
 
       {/* Structured, crawlable summary of the identity this page belongs to. */}
       <p className="sr-only">
-        {profile.name}, also known as Sarath Kumar and SKSK, is a robotics engineer studying MSc Robotics at{' '}
-        {profile.university} in {profile.location}.
+        {profile.name}, also known as Sarath Kumar and SKSK, is a robotics engineer with an MSc in Robotics (Distinction) from{' '}
+        {profile.university}, based in {profile.location}.
       </p>
     </section>
   );

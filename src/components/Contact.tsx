@@ -4,7 +4,6 @@ import { Github, Linkedin, Loader2, Mail, Phone } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { useToast } from '@/hooks/use-toast';
 import { profile } from '@/data/content';
-import portrait from '@/assets/profile-photo.jpg';
 import GlowButton from '@/components/GlowButton';
 import ShinyText from '@/components/ShinyText';
 
@@ -97,15 +96,6 @@ const Contact = () => {
             I am in Manchester and open to robotics and machine learning roles, research collaboration and anything
             involving hardware that has to make its own decisions.
           </p>
-
-          <div className="sunlit surface mt-10 aspect-[4/3] max-w-sm overflow-hidden">
-            <img
-              src={portrait}
-              alt="Portrait of Sarath Kumar S K, robotics engineer"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
 
           <ul className="mt-10 grid gap-px overflow-hidden rounded border border-border bg-border">
             {channels.map((channel) => (

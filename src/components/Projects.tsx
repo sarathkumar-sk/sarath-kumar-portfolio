@@ -5,6 +5,7 @@ import { projects, type MediaItem, type Project } from '@/data/content';
 import ShinyText from '@/components/ShinyText';
 import GlowCard from '@/components/GlowCard';
 import GlowButton from '@/components/GlowButton';
+import { youtubeEmbedUrl } from '@/lib/youtube';
 
 /*
   Bento spans, one per project. Ten items, ten cells, every row of the six
@@ -48,6 +49,7 @@ const MediaViewer = ({ project, onClose }: { project: Project; onClose: () => vo
 
   const current = media[index];
   if (!current) return null;
+  const embedUrl = current.type === 'video' && current.youtube ? youtubeEmbedUrl(current.youtube) : null;
 
   return (
     <motion.div
@@ -88,6 +90,17 @@ const MediaViewer = ({ project, onClose }: { project: Project; onClose: () => vo
               alt={`${project.title}, view ${index + 1} of ${media.length}`}
               className="max-h-[56vh] w-auto object-contain"
               loading="lazy"
+            />
+          ) : embedUrl ? (
+            <iframe
+              key={embedUrl}
+              src={embedUrl}
+              title={`${project.title}, video ${index + 1} of ${media.length}`}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              // YouTube refuses to play embeds that send no referrer (error 153).
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="aspect-video w-full max-w-[calc(56vh*16/9)] border-0"
             />
           ) : (
             <video
@@ -172,7 +185,7 @@ const Projects = () => {
       <div className="shell">
         <h2 className="display max-w-[18ch] text-4xl font-semibold md:text-5xl">
           <ShinyText
-            text="Ten systems, built and tested on real hardware"
+            text="Projects in robotics, vision and intelligent systems"
             speed={3.6}
             delay={4.5}
             spread={110}
