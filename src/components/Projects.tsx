@@ -8,8 +8,8 @@ import GlowButton from '@/components/GlowButton';
 import { youtubeEmbedUrl } from '@/lib/youtube';
 
 /*
-  Bento spans, one per project. Ten items, ten cells, every row of the six
-  column grid filled exactly: 4+2 over two rows, then 2+2+2, 3+3, 2+4.
+  Bento spans, one per project. Eleven items, eleven cells, every row of the six
+  column grid filled exactly: 4+2 over two rows, then 2+2+2, 3+3, 2+2+2.
 */
 const spans = [
   'lg:col-span-4 lg:row-span-2',
@@ -21,7 +21,8 @@ const spans = [
   'lg:col-span-3',
   'lg:col-span-3',
   'lg:col-span-2',
-  'lg:col-span-4',
+  'lg:col-span-2',
+  'lg:col-span-2',
 ];
 
 const MediaViewer = ({ project, onClose }: { project: Project; onClose: () => void }) => {
