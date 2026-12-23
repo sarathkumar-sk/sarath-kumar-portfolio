@@ -69,13 +69,14 @@ export const projects: Project[] = [
     contribution:
       'Personal simulation project, developed with Claude Code, comparing the same learned policy with and without force/torque sensing.',
     description:
-      'A MuJoCo simulation testing whether touch helps a robot insert a peg when its estimate of the hole position is up to 6 mm wrong and the clearance is 1 mm per side. A small neural network is trained by imitation learning (DAgger) from a teacher that knows the true hole position. Over 200 unseen episodes and three training seeds, the policy with force/torque sensing succeeded in 100% of insertions, against 42.7% without it and 92.5% for a classical spiral search. In the demo, the left side has no force sensing and the right side does. Simulation only, with one peg shape.',
+      'A MuJoCo simulation testing whether touch helps a robot insert a peg when its estimate of the hole position is up to 6 mm wrong and the clearance is 1 mm per side. A small neural network is trained by imitation learning (DAgger) from a teacher that knows the true hole position. Over 200 unseen episodes and three training seeds, the policy with force/torque sensing succeeded in 100% of insertions, against 42.7% without it and 92.5% for a classical spiral search. In the demo, the left side has no force sensing and the right side does. The training video shows one training run improving over its five rounds, on the same six tests. Simulation only, with one peg shape.',
     technologies: ['MuJoCo', 'PyTorch', 'Python', 'Imitation Learning', 'DAgger', 'Force/Torque Sensing'],
     category: 'Robot Learning',
     githubLink: 'https://github.com/sarathkumar-sk/contact-peg-insertion',
     thumbnail: '/thumbs/peg-insertion.jpg',
     media: [
       { type: 'image', src: '/project11/demo.gif' },
+      { type: 'video', src: '/project11/training.mp4' },
       { type: 'image', src: '/project11/success.png' },
     ],
   },
