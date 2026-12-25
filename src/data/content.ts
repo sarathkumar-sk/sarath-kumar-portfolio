@@ -38,6 +38,8 @@ export type Project = {
   technologies: string[];
   category: string;
   githubLink: string;
+  /** Extra links shown under the GitHub link. */
+  links?: { label: string; href: string }[];
   thumbnail: string;
   media: MediaItem[];
 };
@@ -61,6 +63,30 @@ export const projects: Project[] = [
       { type: 'video', src: '/project9/VID_20251015_174250.mp4' },
       { type: 'video', src: '/project9/VID_20251020_163402.mp4' },
       { type: 'video', src: '/project9/VID_20251022_164226.mp4' },
+    ],
+  },
+  {
+    title: 'See, Read, Act: A Robot Arm that Sorts Cubes from a Sentence',
+    date: 'Dec 2026',
+    contribution:
+      'Personal simulation project: a reinforcement learning teacher, 3,900 recorded demonstrations and three rounds of vision-language-action training.',
+    description:
+      'A simulated UR5e with a wrist-mounted RealSense camera reads a sentence such as "put the blue cube in the blue bin", looks at the table and does it. A SAC teacher solved 198 of 200 unseen scenarios and recorded the demonstrations, and SmolVLA learned from them using camera images, the sentence and the arm\'s own readings. It went from 0 of 5 to 87 of 100 unseen scenarios for one cube. Sorting all three cubes in a row went from 4 to 76 of 100 after making the arm return to its start between cubes. The boxes in the videos are drawn by the simulator for viewers. Simulation only, with three colours and one cube shape.',
+    technologies: ['MuJoCo', 'PyTorch', 'SmolVLA', 'LeRobot', 'Reinforcement Learning', 'Imitation Learning', 'Python'],
+    category: 'Robot Learning',
+    githubLink: 'https://github.com/sarathkumar-sk/ur5e-color-sort-vla',
+    links: [
+      { label: 'Article on Medium', href: 'https://medium.com/@sarathkumarsenthilkavitha/see-read-act-teaching-a-robot-arm-to-sort-coloured-cubes-with-imitation-learning-65814fd4437b' },
+      { label: 'Model on Hugging Face', href: 'https://huggingface.co/sarathkumar-sk/smolvla-ur5e-color-sort' },
+      { label: 'Dataset on Hugging Face', href: 'https://huggingface.co/datasets/sarathkumar-sk/ur5e-color-sort' },
+    ],
+    thumbnail: '/thumbs/ur5e-vla.jpg',
+    media: [
+      { type: 'video', src: '/project12/sort-three-cubes.mp4' },
+      { type: 'video', src: '/project12/three-versions.mp4' },
+      { type: 'video', src: '/project12/rl-learning.mp4' },
+      { type: 'video', src: '/project12/before-the-fix.mp4' },
+      { type: 'image', src: '/project12/results.png' },
     ],
   },
   {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Github, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Github, X } from 'lucide-react';
 import { projects, type MediaItem, type Project } from '@/data/content';
 import ShinyText from '@/components/ShinyText';
 import GlowCard from '@/components/GlowCard';
@@ -8,8 +8,8 @@ import GlowButton from '@/components/GlowButton';
 import { youtubeEmbedUrl } from '@/lib/youtube';
 
 /*
-  Bento spans, one per project. Eleven items, eleven cells, every row of the six
-  column grid filled exactly: 4+2 over two rows, then 2+2+2, 3+3, 2+2+2.
+  Bento spans, one per project. Twelve items, twelve cells, every row of the six
+  column grid filled exactly: 4+2 over two rows, then 2+2+2 three times.
 */
 const spans = [
   'lg:col-span-4 lg:row-span-2',
@@ -18,8 +18,9 @@ const spans = [
   'lg:col-span-2',
   'lg:col-span-2',
   'lg:col-span-2',
-  'lg:col-span-3',
-  'lg:col-span-3',
+  'lg:col-span-2',
+  'lg:col-span-2',
+  'lg:col-span-2',
   'lg:col-span-2',
   'lg:col-span-2',
   'lg:col-span-2',
@@ -69,7 +70,7 @@ const MediaViewer = ({ project, onClose }: { project: Project; onClose: () => vo
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.97, opacity: 0 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="surface-raised relative w-full max-w-5xl overflow-hidden"
+        className="surface-raised relative max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-y-auto"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-6 border-b border-border p-5">
@@ -170,6 +171,24 @@ const MediaViewer = ({ project, onClose }: { project: Project; onClose: () => vo
                 Source on GitHub
               </a>
             )}
+            {project.links?.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-sweep mono mt-2 flex w-fit text-foreground"
+              >
+                {link.href.startsWith('https://huggingface.co/') ? (
+                  <span aria-hidden="true" className="flex w-[15px] justify-center text-[12px] leading-none">
+                    🤗
+                  </span>
+                ) : (
+                  <ArrowUpRight size={15} strokeWidth={1.5} />
+                )}
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       </motion.div>
